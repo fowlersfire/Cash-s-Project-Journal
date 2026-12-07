@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Cash's Project Journal</title>
+    <link rel="stylesheet" href="./project_page.css">
+    <link rel="stylesheet" href="project_page.css" type="image/x-icon">
+  </head>
+  <body>
+    <main>
+        <a href="index.html">main page</a>
+        <h1>250,000V Lighting Tower</h1> 
+
+
+        <div class="gallery">
+          
+          <img src="images\LT\LTtouch.JPEG" style="width:450px;">
+
+          <video controls>
+            <source src="images/LTvideo/Exposedarc.MP4#t=11" type="video/mp4">
+          </video>
+
+          <video controls>
+            <source src="images/LTvideo/LTpostest.MP4" type="video/mp4">
+          </video>
+
+        </div>
+
+
+        <h2>Past Project</h2>
+        <h3>Summary:</h3>
+        <ul>
+            <li>
+            I simulated, designed, and built a 1kW ZVS driver with my custom PCBS. It uses my custom wound 
+            high voltage transformer to output 50kHz 15kV peak to peak.
+            </li>
+            <li>
+            That output feeds the 20 stage voltage multiplier circut potted in wax and oil to multiply it up to ~ 250kV.
+            It outputs a continutous current ~ 1ma.
+            </li>
+            <li>
+            I used this high voltage to "reserch" the differences between postitive and negitive elecrtrode discharges.
+            </li>
+            <li>
+            I also used this high voltage to insulate myself to be able to have electricity fly directly off my fingers.
+            </li>
+            <li>
+            This was all preformed with saftey and safety testing.
+            </li>
+        </ul>
+        <h3>Backround:</h3>
+        <p>
+            While there are mechanichal machines to create high voltage, like van de graff generators, these machines produce an embarasing
+            amount of current before the voltage drops to zero. These mechanichal machines use the triboelectic efect which can only carry so much
+            charge on a strip (in the single uAs to be generous). These are sad and lame and only should only be reserved for
+            physics class demonstrations. What I was going to build Is the <b>much</b> more powerful electronic equivilant a "Cockcroft-Walton generator".
+            having the knowlage of already have building it, this device has the power to create 20 cm arcs at a rate of a tazer,
+            create beautiful purple arcs in the air, fill the whole room with aresolized charge, and rip apart enough oxygen to close the 
+            ozone hole. It is able to do these things because it is able to sustain its high voltage even when a sustantial current
+            is being drawn.
+            <br> <br>
+            This project started as being a plan to make a high voltage wand (not the one im currently making), but as I became 
+            more mesmerized my what high voltage can do, I went all out and created the much more powerfull version I have now. 
+            One of the main motivations to create this was to be able to have my own body as the positive electrode, and have charge
+            fly directly off of my finger.
+
+            <!--In reality this motivation came later, and there also was a significant time gap between the wand and the tower
+            but its harder to explain that-->
+        </p>
+
+          <h3>Construction</h3>
+
+        <p>
+            The lighting tower is split into three main parts,
+        </p>
+
+
+        <div class="side-by-side">
+          <figure>
+            <img src="images/LT/zvsbox.JPEG" alt="ZVS driver">
+            <figcaption>The ZVS driver</figcaption>
+          </figure>
+
+          <figure>
+            <img src="images\LT\InsideMultiplier.png" alt="The multiplier tower">
+            <figcaption>The multiplier tower (the inside)</figcaption>
+          </figure>
+
+          <figure>
+            <img src="images\LT\platform.JPEG" alt="The safety and protection">
+            <figcaption>The safety and protection</figcaption>
+          </figure>
+        </div>
+
+
+        <p>
+          This project is possible only with the magic of both the 
+          ZVS driving circut and the Cockcroft-Walton Multiplier (ill abriviate as just multiplier).
+          The magic of the multiplier is that it will mulitply its input voltage to any
+          arbitralily high voltage depending only on the number of stages (there are caviats and complexities, read more <a href="https://en.wikipedia.org/wiki/Cockcroft%E2%80%93Walton_generator" target="_blank">here</a>) 
+          The ideal formula for this is: Output Voltage = (2*number of stages - 1) * Peak Input Voltage.
+        </p>
+        <img src="images\LT\FalstadCWmultiplier.png">
+        <p>
+          This means that (ideally) when having a high input volgage and a high number of stages,
+           you can reach <b>extreme</b> voltages. This is what I have done with the lightning tower. 
+        </p>
+        <img style="width:100%" src="images\LT\LTspicemulitplier.png">
+        <p>
+          After days of research, and testing different configurations, capacitances, and diodes under all different use cases and failiure modes,
+          I decided to continue with this configuration. This was the project that really got me into LTspice, due to me needing more accurate diode simulation (and falstad failing to converge).
+          *come back to this part to explain why the choice of 2cl2fm diodes*
+          <!-- This is not in cronological order, I think I made the ZVS before the multiplier but I say it this way beacuse being uncertain is more confusing for the reader. I think I tested much more for the lightning rod then for this. thank you vidduley <3 -->
+        </p>
+         <video controls style="width: 20%; height: auto;">
+            <source src="images\LTvideo\LTbigmultiplier.MP4" type="video/mp4" >
+          </video>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
