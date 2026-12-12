@@ -15,19 +15,130 @@
         <h2>Project in progress</h2>
         <h2>Most recent progress:</h2>
 
+
+
+        <section>
+
+            <h3>December 8 2026</h3>
+
+            <p>
+                Good news and bad news. Good news is that my plan with making a self connecting elecrical connection with
+                magnets worked very well. I wanted to make the zvs driver detachable from the multiplier so that I could
+                pot the multiplier in the tube without the other circutry be in the way. I also did this becuase I wanted to
+                make it so the zvs driver and other elctronics could be removed and replaced if anything went wrong.
+            </p>
+            <p>
+                The hard part is that you cannot reach in the pipe that deep to plug/unplug the two. To solve this I
+                came up with an idea to use neodymium magnets as the electrodes, and have the polarities set so that
+                they will align with the right electrical polarity. 
+            </p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+
+                <div style="flex: 0 0 auto;">
+                    <video controls style="height: 300px; max-width: 100%;">
+                        <source src="https://pub-6e168b389fc54cea85cae434c9053324.r2.dev/LWvideo/snap together.MP4"
+                                type="video/mp4">
+                    </video>
+                </div>
+
+                
+                <div style="flex: 1 1 280px; min-width: 0;">
+                    <p style="margin-top: 0; text-align: left;">
+                        This was difficult because you cannot solder to a neodymium magnet without demagnetising it.
+                        To solve this, I wrapped the magnet tight with desolder copper mesh and hot glued it into holders.
+                        I designed the holders in Cad (I finaly stopped using blender) and 3d printed them. 
+                        <br><br>
+                        This design really helps because jumper wires are magnetic meaning I can test the wand with the zvs driver
+                        outside of the wand and have high voltage wires connecting to the multiplier input. (high voltage aligator clips are to phrases that should not be together lol)
+                    </p>
+                </div>
+
+                <div style="flex: 0 0 auto;">
+                    <video controls style="height: 300px; max-width: 100%;">
+                        <source src="https://pub-6e168b389fc54cea85cae434c9053324.r2.dev/LWvideo/conectors.MP4"
+                                type="video/mp4">
+                    </video>
+                </div>
+
+            </div>
+
+            <img style="display: inline; width: auto; height: 400px;" src="images\LW\conectorsresistance.JPEG">
+            <img style="display: inline; width: auto; height: 400px; margin-left: 10px;" src="images\LW\connected.JPEG">
+            <br><br><br><br><br>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+
+                
+                <div style="flex: 0 0 auto;">
+                    <video controls style="height: 500px; max-width: 100%;">
+                        <source src="https://pub-6e168b389fc54cea85cae434c9053324.r2.dev/LWvideo/zvsarc.MP4"
+                                type="video/mp4">
+                    </video>
+                </div>
+
+                
+                <div style="flex: 1 1 280px; max-width: 500px;">
+                    <p style="margin-top: 0; text-align: left;">
+                        When load testing the ZVS driver, I was amazed at the efficiency
+                        of the MOSFETs. They would not get too hot whatever I did.
+                        I would draw long arcs for minutes.
+
+                        This really does show the magic of zero voltage switching (ZVS).
+
+                        This is great news, meaning I might not need to submerge the
+                        ZVS driver in oil.
+
+                        Though, this does not mean that they will act the same when
+                        connected to the multiplier, as the simulation showed that
+                        at specific loads and coupling coefficients, the LC circuit
+                        in the ZVS driver starts doing weird resonance with the multiplier.
+
+                        This causes the MOSFETs to occasionally dip into their
+                        linear region for brief moments.
+                    </p>
+                </div>
+
+            </div>
+
+            
+            
+
+
+            <p>
+                The bad news. Turns out, when alchohol touches acrilic, the acrilic will spontatiously crack. Of the things I was 
+                worried about for the tube, spontatiously cracking when cleaning was not one of them /: . Small setback, but im keeping going.             
+            </p>
+            
+            <img src="images\LW\crakedtube.JPEG"> 
+            <!-- <p>
+                The zvs driver will always operate higher than 50kHz meaning touching the output will not shock you.
+                This does not make it totaly safe to touch as it will burn the surface layers of my skin when touching.
+                Its preatty fun using your self capacitance as a way for the output to draw a weak arc to your finger (just do it breifly).
+            </p> -->
+            <br>
+
+        </section>
+
+        
+
         <section>
 
             <h3>December 5 2026</h3>
 
-            <img src="images\LW\ProblemSolvedJournal.JPEG"> 
+            <div style="display: inline-flex;">
+                <img src="images\LW\ProblemSolvedJournal.JPEG" style="height: 400px; width:auto;"> 
+                
+                <p style="margin-left: 2%">
+                    While testing for the power dissipation of the components in the zvs driver, I found that the
+                    output of the test lighting wand was much lower than expected when switching to a new transformer.
+                    I was worried that the transforer's coupoling coefficient had significantly decreased when set in expoxy.
+                    I ran tests like measuring the inductance when the other coil was shorted using this formula:<br>
+                    k = sqrt( 1 - ( L_short / L_open ) );<br> Turns out that the problem went away when resoldering the transformer to the zvs circut.
+                </p>
+            </div>
 
-            <p>
-                While testing for the power dissipation of the components in the zvs driver, I found that the
-                output of the test lighting wand was much lower than expected when switching to a new transformer.
-                I was worried that the transforer's coupoling coefficient had significantly decreased when set in expoxy.
-                I ran tests like measuring the inductance when the other coil was shorted; k=sqrt(1-(L_short/L_open)); Turns
-                out that the problem went away when resoldering the transformer to the zvs circut, 
-            </p>
+
 
             <br>
 
