@@ -16,16 +16,77 @@
         <h2>Most recent progress:</h2>
 
 
+        <section>
+
+            <h3>December 13 2026</h3>
+
+
+            <p>
+                I have finally potted the multiplier in the wand with epoxy. I mix de-gas and pour into the wand, yet there was still quite a
+                few tiny bubbles. I predicted that the bubbles would expand when curing, (because the epoxy contracts), 
+                but I was not expecting it to contract this hard. It contracted away from the walls of the tube and there 
+                are some large gaps. This is not great because not only are they bubbles, but bubbles with a lower breakdown
+                voltage due to them being low pressure. Its probably fine because I have quite an excess of epoxy to insulate it.
+            </p>
+
+            <p>
+                I tested the multiplier with the ZVS driver and it was very underwhelming. This was disappointing and I was very worried
+                that it was the fault of the multiplier. To find this out I tested the multiplier with the lightning towers ZVS driver
+                and the output was decent. There was a faint glow at the tip and I could draw arcs up to around 3 inches. Its no lighting tower,
+                but it can definitely spray charge. 
+            </p>
+
+            <p>
+                Because the multiplier works well with the lightning tower's zvs driver, I know that there is a problem with the wand's zvs driver
+                
+            </p>
+            <p>My thought process:</p>
+            <list>
+                <li>The output of the zvs driver is strong when drawing arcs,
+                     meaning it can supply decent current when there is a low resistance load.
+                     <br>
+                    This rules out any problems with bad connections and higher than expected resistances
+                </li>
+                <li>
+                    when powering the multiplier, the voltage across the ZVS driver's LC tank is a normal sinusoidal at
+                    a peak of ~40V (around the ideal pi * V_in).
+                    <br>
+                    This means that the everything is normal up to the input of the transformer. This means that the problem is 
+                    likely to be with the transformer.
+                </li>
+                <li>
+                    The output of the transformer is a clean sinusoidal meaning the transformer core is not saturating.
+                </li>
+                <li>
+                    Before soldering the transformer in, when I measured its inductance at 100kHz, the phase angle would be close to 
+                    -90 degrees. I knew this was because of the parasitic capacitance of the transformer, but I
+                    assumed that the zvs would work only in the inductive range of the transformer. I also made the mistake of
+                    thinking the parasitic capacitance would not matter because the oscillations would be underdamped and that the multiplier's
+                    impedance would be considerably lower than the parasitic capacitance.
+                </li>
+                <li>
+                    Im still not sure if that last point is true, but now I think its likely its a problem with the transformer's parasitic capacitance.
+                </li>
+                
+
+                
+            </list>
+
+            
+    
+
+        </section>
+
 
         <section>
 
             <h3>December 8 2026</h3>
 
             <p>
-                Good news and bad news. Good news is that my plan with making a self connecting elecrical connection with
+                Good news and bad news. Good news is that my plan with making a self connecting electrical connection with
                 magnets worked very well. I wanted to make the zvs driver detachable from the multiplier so that I could
-                pot the multiplier in the tube without the other circutry be in the way. I also did this becuase I wanted to
-                make it so the zvs driver and other elctronics could be removed and replaced if anything went wrong.
+                pot the multiplier in the tube without the other circuitry be in the way. I also did this because I wanted to
+                make it so the zvs driver and other electronics could be removed and replaced if anything went wrong.
             </p>
             <p>
                 The hard part is that you cannot reach in the pipe that deep to plug/unplug the two. To solve this I
@@ -45,9 +106,9 @@
                 
                 <div style="flex: 1 1 280px; min-width: 0;">
                     <p style="margin-top: 0; text-align: left;">
-                        This was difficult because you cannot solder to a neodymium magnet without demagnetising it.
+                        This was difficult because you cannot solder to a neodymium magnet without demagnetizing it.
                         To solve this, I wrapped the magnet tight with desolder copper mesh and hot glued it into holders.
-                        I designed the holders in Cad (I finaly stopped using blender) and 3d printed them. 
+                        I designed the holders in Cad (I finally stopped using blender) and 3d printed them. 
                         <br><br>
                         This design really helps because jumper wires are magnetic meaning I can test the wand with the zvs driver
                         outside of the wand and have high voltage wires connecting to the multiplier input. (high voltage aligator clips are to phrases that should not be together lol)
