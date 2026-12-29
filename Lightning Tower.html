@@ -97,26 +97,34 @@
 
         <p>
           This project is possible only with the magic of both the 
-          ZVS driving circut and the Cockcroft-Walton Multiplier (ill abriviate as just multiplier).
-          The magic of the multiplier is that it will mulitply its input voltage to any
-          arbitralily high voltage depending only on the number of stages (there are caviats and complexities, read more <a href="https://en.wikipedia.org/wiki/Cockcroft%E2%80%93Walton_generator" target="_blank">here</a>) 
+          ZVS driving circuit and the Cockcroft-Walton Multiplier (ill abriviate as just multiplier).
+          The magic of the multiplier is that it will multiply its input voltage to any
+          arbitrarily high voltage depending only on the number of stages (there are caveats and complexities, read more <a href="https://en.wikipedia.org/wiki/Cockcroft%E2%80%93Walton_generator" target="_blank">here</a>) 
           The ideal formula for this is: Output Voltage = (2*number of stages - 1) * Peak Input Voltage.
         </p>
         <img src="images\LT\FalstadCWmultiplier.png">
         <p>
-          This means that (ideally) when having a high input volgage and a high number of stages,
+          This means that (ideally) when having a high input voltage and a high number of stages,
            you can reach <b>extreme</b> voltages. This is what I have done with the lightning tower. 
         </p>
         <img style="width:100%" src="images\LT\LTspicemulitplier.png">
         <p>
           After days of research, and testing different configurations, capacitances, and diodes under all different use cases and failiure modes,
           I decided to continue with this configuration. This was the project that really got me into LTspice, due to me needing more accurate diode simulation (and falstad failing to converge).
-          *come back to this part to explain why the choice of 2cl2fm diodes*
           <!-- This is not in cronological order, I think I made the ZVS before the multiplier but I say it this way beacuse being uncertain is more confusing for the reader. I think I tested much more for the lightning rod then for this. thank you vidduley <3 -->
         </p>
-         <video controls style="width: 20%; height: auto;">
+          <video controls style="width: 20%; height: auto;">
             <source src="https://pub-6e168b389fc54cea85cae434c9053324.r2.dev\LTvideo\LTbigmultiplier.MP4" type="video/mp4" >
           </video>
+        <p>
+          I love 2CL2FM diodes. These are the diodes I used for this multiplier. They are the perfect component for its 
+          application here as a multiplier. They are high speed high voltage and can sustain a suprisingly large amount of
+          current for it being a high voltage diode. They are also cheap (at least when I bought them, they have doubled and more in price since) 
+          thats because I bought them on aliexpress which I was first skepitcal, but passed all of my stress tests.
+          <!--"stress tests" -translating: "I did a voltage and current test and see if it worked" -->
+          <br>
+          they have survived all the high current discharge pulses (probobly more than 10 amps for a few microseconds)
+        </p>
     </main>
     <script src="script.js"></script>
   </body>

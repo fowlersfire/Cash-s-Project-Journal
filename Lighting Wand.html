@@ -16,6 +16,107 @@
         <h2>Most recent progress:</h2>
 
 
+
+        <section>
+            <h3>December 28 2026
+            </h3>
+            <p>
+                I have decided to make a new transformer which will be a pair of transformers in parallel with the primaries
+                wrapped around their secondaries. This is to raise the K factor. I am paralleling them becuase (in my case) raising the 
+                k factor means increasing the inductances, meaning that they will need to be paralelled to decrease the 
+                equivilant primary inductance. This also works to solving 
+                the problem beacuse the load is split between the two transformers.
+            </p>
+            <p>
+                12 hours later. Welp.. <br> 
+                Dispite my writing, I am actually not very disispointed that this transformer killed itself.
+                I was likely going to make a better looking one for the wand, but I still would like to have got more testing out of it.
+                <br><br>
+                <p>What I have done and learned today:</p>
+                <list>
+                    <li>When testing the K factor for different configurations for the position of the primary, 
+                        I learned that overlapping the primary and secondary, significantly increases the k factor (much more than I expexted).
+                        I also tested the k factor with the ferrite core having different air gaps, and as expected, the k factor is strongly 
+                        tied to the permiability of the core (smaller gap, means more coupling);
+                    </li>
+                    <li>
+                        I made 3 transformers with the primary overlapping the secondary, with increasing amounts of insulation.
+                        The first one had tape seperating the primary and secondary, and it was also a test to see how much 
+                        insulation was really needed (turns out it definatly is) It broke through the two or three layers of tape. It burned when tested. The next two, I planed them 
+                        to be tested on the wand so I designed them better (but still not great, It was a design as I go kind of way).
+                        First with the secondary, I first put hot glue on the outer pointy parts, then dipped in wax, then clear tape on the wax around the secondary.
+                        then the primary (12 turns of 4 strands of 26 gauge enameled copper wire) was wrapped around the tape, then the core was fitted (which includes lots of air gap ajustment for the right inductance values).
+                        After it all, all exposed parts was wrapped in tape and wax (to prevent purple capacitive discharge between the primary and core). 
+                        But in the end, when testing, I got a face full of smoke (but weirdly the smoke was really good, like the ones from 
+                        smoke machines. makes me wonder If smoke machines could be made by burning parifin wax without oxygen).
+                    </li>
+                    <inline>
+                    <video controls style="height: 300px; max-width: 100%;">
+                        <source src="https://pub-6e168b389fc54cea85cae434c9053324.r2.dev/LWvideo/secondary bubbles.MP4"
+                                type="video/mp4">
+                    </video>
+                    </inline>
+                    <video controls style="height: 300px; max-width: 100%;">
+                        <source src="https://pub-6e168b389fc54cea85cae434c9053324.r2.dev/LWvideo/Transformer arc while burning.MP4"
+                                type="video/mp4">
+                    </video>
+
+                    <li>
+                        When I did test that transformer (as it was burning itself out) The output of the wand was decent. Still much less than I want (probobly because it was shorting out),
+                        but definently better that the prevous ZVS driver. 
+                    </li>
+                    <li>
+                        I have learned that wax sucks to work with when insulating, not to mention that it melts when it gets hot. 
+                        I will stick to epoxy, but unfortunately I used up the all of my expoxy when potting the wand, and my vacuum chamber
+                        is at my dorm and I am not here currently. 
+                    </li>
+                </list>
+            </p>
+        </section>
+
+        <section>
+            <h3>December 27 2026</h3>
+            <p>
+                Im doing some more testing today to find the cause of the poor output of the zvs driver.
+                <br> <br>
+                frequency of the output when:
+                <list>
+                    <li>Open circuit: 48kHz</li>
+                    <li>Short circuit: 101kHz</li>
+                    <li>Connected to multiplier: 100kHz</li>
+                </list> <br>
+                Im thinking this means that either the wand acts like a short to the driver, or that there is resonances in the 
+                secondary side that is locking it to be close to 100 kHz (after writing that, Im actually pretty sure that its the
+                first option, because its not close when its open circuit (but on the other hand, the wand might raise the frequency until it
+                gets trapped at the secondaries resonance))
+                <br><br>
+                If that is true, wouldn't that mean the resonance frequency when the lightning tower zvs driver would go way up too?
+                <br>
+                Im ruling out the possibility of the transformer saturating because voltage across the LC circut is a pure sin wave.
+                <br>
+                I now have tested the Lightning tower ZVS driver and its frequency stayed at 52 kHz (I didnt test what is was open circuit becuase I
+                slightly broke it, but I remember the nominal frequecy to be around 50 kHz). This means that the problem
+                is only a problem with the wand's zvs driver, and not a problem with ZVS drivers in general.
+            </p>
+            <p>
+                note: the lightning tower transformer has a primary inductance of 8uH and a secondary inductance of 100mH.
+            </p>
+        </section>
+
+        <section>
+            <h3>December 16 2026</h3>
+
+            <img src="images\LW\couplingfactortest.png">
+            <a href="https://www.falstad.com/circuit/circuitjs.html?ctz=DwYwlgTgBAZgvAIgIwKgFwM6KQUwLQAcqYI2ATAHQAMArFWVQMwFJlkAsSBAnDaiACNEdVAAchCdo1QA3CMNQBbTMPxIUAPgBQUKKCgAPRIwZQk3MlBNUoZAOxlU8BFX6ICax1DAzEValQoUBjyLrIAJsKBSBQcrAQE7EmJ3AgA9Nq6wAAqhohs7GYWVqb2Xs6u3gB2fgFUgdyNTc0tRFAQAIbYNNwUSDTs3FJU3ABsSVL8APa1dm0A7mDulSBUiIQUBDQ0bEyjLHaHSHb8SOv+9Ejso0ijo4zcjHY0jA+j6Zl6AOZ5CNa2DhKNjICScfg+Om+v3+V0KMNGlQqEKyuSMCAKUHGQLMSTBYWqtXq9XMLVJTTanW6vX6g2GYwm0igIBmLgoc1Qi2W-DWCDwSH8SQGdkY9CeNwIjJAZ15FyoBFGNH63Ds6jsTHYI3eGUhwBkvwxWIxsLxtw5ziCMFCdCJSg6Bl8klGFEGyL082hpixzEK4zxrm1WR+aKNSVsHDMCL9ruAQfy4bKYcKILaSIDej1wfD5ksGLKJveUHm5qcVqJlUUdod12dqTTuv14f+GI1iOwBaL2BLURtUAr9sQ1Zdddj6PDLcTUE4BdTnxjHps4-+U6jddRcbhpiX9SjBNZZZJZNJFK6yB6fQGQxF9KSkpZ-nZhaWCAIKx5fIIsR6tGudnGz3lBZSoSAwgmMNxIK87BkDQCTsNGIDztiW6tvipDIPgqTeA6spBCE4JQDIkS8tBvQMOwLwWNBbADFqs7umiMKht6OJwbA4J1vRxilICzF5mxYQcYh2ZWIkRTlOxdGIYuoktiukkMZum6idYck6tADGiV6onGvxlSlmW0bqcY2nFLxDg7vpNp1kZfzKUphSybpqCWdudYAMrMqIOC-FIOYalANAIlYVCsUinxZFMUA4DU6K4aIiC+vxBhePFvKaJCuhZKIBH4RgaH8hw-rhZlwDZQ6jJ5YS0GulkaRTLOaQeVMXmzk1Xk+SYZisAFQXHNO4LFcAkXRfklQYKliXOMlYjrOlmUlWVuVoYqDA1QtOV-KglV7qwfBprV9U6o1nk4K1J0dZYjD7D1C4mFGg3DTFbBbRNoWINNUCpXyCDFVlG1jWhKn7et5VbWhFzVcDwB1Q1bWnWpvwsKM2JI5O25Oe03ZWfJiDPJdpioypTmCWieNozYqOOTOOoIaTOzYmTVP4flGHENhAS4aElSEQlVw0JsYzKs8cwqicq6-AqyP-Iz6NIrusrEoeZLHlS560le4w3tMtRK40HJPi+3L5I0FAKr+NCHAMIwjKcs0ULwiqJMw-L7KMv6OMOvwyzYjOmsTs4jpL5OYoFk5+9TWQZglof-EHTPIO2xawC5tr9o6NbRnDiNetdjSWL590ZXoj35AW40JW9CAfV9c3zXoi34ttBUamtf2g8E4PUJDg0w0dcOzjZqNYqjOlyy5RU6pxCBk7CUAj7i-s6oHoez0HtwoRPWRT2Tw+3Jileb+mEuh1ia8L+aiedsnWPlpWA5OkOs5rggQdYjP5-4WAMUKw0uvNCrp5qQXjpJrSYTI7z20PPrLkTI3y9ECiYBEdwEH8mVLbGU1BWBkG4BBa4ZBbh3GeG7aMI536FBnpGReWQs5onlIUdQlg85mF-IXeaQ0ooxUYHwYIr08TV1mj9IubclrYHoC3YGwjNodyqntHuh1ar9x1AYL2cooCEDMPUQoeBuFywwE+DgqA0A4EQMyAArqIAANl-H4MAOggDQFMaAcAoCQNJNGZRwZFRqIIJON2aidG5X0axIxJipjmKsVUGxdiHFOJceyayiM97CVRnxMeN9D7AG3vTZJSSLCqS3l7emCYUnmSoUfNEa9ihB1SW2M0V9LQ31TlWB+tYA7H2RgmapoIylzjpjmQEZNkz5L0M-SplhBmlLll-QkRIDx-24AApUatLyagZNrVkD5OTPlfOsD8LAoLcCYHnF42x0F4AhlcG4dwHhPBeG8eChTLDCQmeJVC7hPBsxmZzfCPMEB0HULETgyYJgpEzudWhhp-JMJFAfQRbCS6SG4eXF+ld+FpThXXUq-0waiMKq3euG0Kqd3oLIou0N5F6GOs1eG0NwAQG0EAA" target="_blank">falstad link</a>
+            <p>
+                Takeaway, the effect of the parasitic capacitor becomes less significant to the output voltage
+                the higher the coupling factor is. Though the driving side is effected. 
+            </p>
+            <p>
+                I think the parasitic capacitance is effecting the oscillation of the LC tank in the ZVS driver.
+            </p>
+        </section>
+
         <section>
 
             <h3>December 13 2026</h3>
@@ -67,7 +168,16 @@
                 <li>
                     Im still not sure if that last point is true, but now I think its likely its a problem with the transformer's parasitic capacitance.
                 </li>
-                
+                <p>https://digital-library.theiet.org/doi/full/10.1049/iet-pel.2020.0053</p>
+                <p>
+                    My simulations show that the parallel capacitance does have a large effect on the output voltage. Going from 0pF to 8pF
+                    will half the output voltage. This effect almost disappeared when I doubled the ZVS tank capacitance. This decision came 
+                    after about an hour or two of testing, researching, and coming up with ways to reduce the transformers parallel capacitance.
+                    I dont think it would be possible to significantly reduce the transformers parallel capacitance.
+                </p>
+                <p>
+                    If I decide to double the ZVS tank capacitance, I need to make sure that the core wont saturate at this lower frequency.
+                </p>
 
                 
             </list>
