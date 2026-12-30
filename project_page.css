@@ -26,8 +26,8 @@ button {
 }
 
 img {
-    width: 40%;
-    height: auto;
+    width: auto;
+    height: 300px;
 }
 
 
@@ -38,12 +38,12 @@ img {
 }
 
 .gallery img{
-    width: 300px;
+    width: auto;
     height: 300px;
     object-fit: cover;
 }
 .gallery video {
-    width: 300px;
+    width: auto;
     height: 300px;
     object-fit: cover;
 }
@@ -57,11 +57,13 @@ img {
 
 .side-by-side figure {
   margin: 0;
-  width: 300px;
+  width: auto;
+  height: 300px
 }
 
 .side-by-side img {
-  width: 100%;
+  width: auto;
+  height: 300px
 }
 
 .side-by-side figcaption {

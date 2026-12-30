@@ -93,8 +93,8 @@
             <figcaption>The safety and protection</figcaption>
           </figure>
         </div>
-
-
+        <br><br>
+        <h2>Multiplier Tower</h2>
         <p>
           This project is possible only with the magic of both the 
           ZVS driving circuit and the Cockcroft-Walton Multiplier (ill abriviate as just multiplier).
@@ -107,15 +107,13 @@
           This means that (ideally) when having a high input voltage and a high number of stages,
            you can reach <b>extreme</b> voltages. This is what I have done with the lightning tower. 
         </p>
-        <img style="width:100%" src="images\LT\LTspicemulitplier.png">
+        <img style="height: 130px; width: auto;" src="images\LT\LTspicemulitplier.png">
         <p>
           After days of research, and testing different configurations, capacitances, and diodes under all different use cases and failiure modes,
           I decided to continue with this configuration. This was the project that really got me into LTspice, due to me needing more accurate diode simulation (and falstad failing to converge).
           <!-- This is not in cronological order, I think I made the ZVS before the multiplier but I say it this way beacuse being uncertain is more confusing for the reader. I think I tested much more for the lightning rod then for this. thank you vidduley <3 -->
         </p>
-          <video controls style="width: 20%; height: auto;">
-            <source src="https://pub-6e168b389fc54cea85cae434c9053324.r2.dev\LTvideo\LTbigmultiplier.MP4" type="video/mp4" >
-          </video>
+
         <p>
           I love 2CL2FM diodes. These are the diodes I used for this multiplier. They are the perfect component for its 
           application here as a multiplier. They are high speed high voltage and can sustain a suprisingly large amount of
@@ -125,6 +123,60 @@
           <br>
           they have survived all the high current discharge pulses (probobly more than 10 amps for a few microseconds)
         </p>
+        <video controls style="width: auto; height: 400px;">
+          <source src="https://pub-6e168b389fc54cea85cae434c9053324.r2.dev\LTvideo\LTsmallmultiplier.MP4" type="video/mp4" >
+        </video>
+        <p>
+          Because there are 6 leads going into each solder joint for each in the multiplier, I found it much easier
+          to 3d print a holder for them so that they could be inserted then soldered.
+        </p>
+        <video controls style="width: auto; height: 400px;">
+          <source src="https://pub-6e168b389fc54cea85cae434c9053324.r2.dev\LTvideo\LTbigmultiplier.MP4" type="video/mp4" >
+        </video>
+        <p>
+          My first iteration, I put the multiplier in a white pvc pipe, but the bottom leaked so I transfered it to
+          a black abs pipe with two unscrewable caps. The pipe was initialy filled only with oil, but there was still a
+          very small leak through the bottom where the wires came out, so I filled it with wax.
+        </p>
+        <inline>
+          <img src="images\LT\mineral oil bottles.JPEG">
+          <video controls style="width: auto;height: 300px;">
+            <source src="https://pub-6e168b389fc54cea85cae434c9053324.r2.dev\LTvideo\mineral oil pour.MP4" type="video/mp4" >
+          </video>
+        </inline>
+
+        <h2>ZVS Driver</h2>
+        <div style="display: flex; align-items:top; margin-left: 0px;">
+          <p>
+            To drive the tower, I needed to design a circuit that could output ~8kV at ~50kHz with minimal internal impedance.
+            At the time I had some expereince with ZVS drivers and decided that would be the best choice. This is because ZVS
+            drivers have their transistors switch their states when the the voltage across them is zero, which means it eliminates 
+            most switching losses. This means that most of the transistors heating with resistive losses (and sometimes when the Gate is underdriven, which happens more at higher frequencies).
+            What I love most about them is that the LC tank (the primary of the transformer) will always have a pure sin wave with
+            an amplitude of PI * input voltage no matter the load being drawn (Its fun to derive why PI shows up). This makes 
+            the design much easier, and you dont have to work with driving circuits (I hate them).
+          </p>
+          <figure>
+            <img style="width: auto; height: 350px"src="images\LT\LTspice ZVS.png">
+            <figcaption>The spice model of the ZVS driver, It doesnt include the things I added later</figcaption>
+          </figure>
+          <p>
+            Because I was designing PCBs for the Induction Forge, I additionaly designed a genaric ZVS circuit 
+            (Though I dont remember if I designed the PBC with the lightning tower in mind). It was my first time
+            designing PCBs so it was a little sloppy, but they have worked perfectly in anything I have used them in.
+          </p>
+          <figure>
+            <img style="width: auto; height: 300px"src="images\LT\ZVSPCB.png">
+            <figcaption>My PCB design, [todo: add the eda file]</figcaption>
+          </figure>
+        </div>
+
+        <div style="display: flex; align-items:top; margin-left: 0px;">
+
+        </div>
+        
+
+
     </main>
     <script src="script.js"></script>
   </body>
